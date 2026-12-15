@@ -1,70 +1,135 @@
 :root {
-  /* Fondo y color de texto general */
-  --background: #08090a;
-  --foreground: #f3f4f6;
+  /* ==========================================================================
+     IDENTIDAD VISUAL SHOPPING TERRAZAS — PALETA PANTONE OFICIAL (BASE NUDE)
+     Inspirada en los colores, texturas y arquitectura de Santiago del Estero
+     ========================================================================== */
+  --pantone-camel: #9e7348;         /* PANTONE 17-1224 (Camel) */
+  --pantone-sandstone: #cc916f;     /* PANTONE 16-1328 TCX (Sandstone) */
+  --pantone-caramel: #773501;       /* PANTONE 18-1148 TCX (Caramel Café) */
+  --pantone-nude: #e7ccaf;          /* PANTONE 12-0911 TCX (Nude - Fondo General) */
+  --pantone-nude-light: #f5e6d6;    /* Nude luminoso para tarjetas y secciones suaves */
+  --pantone-nude-deep: #dcc0a0;     /* Nude acentuado para transiciones */
+  --pantone-cream: #fdebdd;         /* Crema cálida */
+  --pantone-forest-night: #252e1b;  /* PANTONE 19-0414 TCX (Forest Night) */
+  --pantone-forest-deep: #1a2113;   /* Forest Night profundo */
+  --pantone-olive: #7c754b;         /* PANTONE 620 U (Verde Oliva) */
+  --pantone-gold: #faac47;          /* PANTONE 136 U (Ámbar / Dorado Isotipo) */
+  --pantone-gold-hover: #fdbd63;
+  --pantone-gold-dark: #d98a26;
 
-  /* Paleta Corporativa Shopping Terrazas - Color exacto del Isotipo/Logotipo (#FFB303) */
-  --brand-yellow: #ffb303;
-  --brand-yellow-hover: #ffc22e;
-  --brand-yellow-dark: #e59e00;
-  --brand-yellow-glow: rgba(255, 179, 3, 0.3);
-  --brand-yellow-subtle: rgba(255, 179, 3, 0.12);
-  --brand-yellow-border: rgba(255, 179, 3, 0.35);
+  /* Variables semánticas heredadas por toda la plataforma */
+  --background: var(--pantone-nude);
+  --foreground: var(--pantone-forest-night);
 
-  --brand-primary: #ffb303;
-  --brand-primary-hover: #ffc22e;
-  --brand-accent: #ffb303;
-  --brand-gold: #ffb303;
-  --brand-gold-glow: rgba(255, 179, 3, 0.3);
+  --brand-bg: var(--pantone-nude);
+  --brand-surface: var(--pantone-nude-light);
+  --brand-surface-alt: var(--pantone-nude-deep);
+  --brand-footer: var(--pantone-forest-night);
+  --brand-card: rgba(253, 235, 221, 0.72);
+  --brand-elevated: #fbf0e6;
+  --brand-border: rgba(158, 115, 72, 0.25);
+  --brand-border-warm: rgba(119, 53, 1, 0.3);
 
-  /* Superficies y Tarjetas (Dark Mode de Lujo) */
-  --brand-bg: #08090a;
-  --brand-surface: #0f1014;
-  --brand-card: #12141a;
-  --brand-elevated: #161820;
-  --brand-border: rgba(255, 255, 255, 0.08);
+  /* Tipografía y lectura */
+  --brand-text: var(--pantone-forest-night);
+  --brand-ink: var(--pantone-forest-night);
+  --brand-ink-muted: #4b4731;
+  --brand-ink-subtle: #6e5943;
+  --brand-muted: #4b4731;
+  --brand-dimmed: #6e5943;
 
-  /* Tipografía y estados */
-  --brand-text: #f3f4f6;
-  --brand-muted: #9ca3af;
-  --brand-dimmed: #6b7280;
+  /* Acentos corporativos */
+  --brand-yellow: var(--pantone-gold);
+  --brand-yellow-hover: var(--pantone-gold-hover);
+  --brand-yellow-dark: var(--pantone-gold-dark);
+  --brand-yellow-glow: rgba(250, 172, 71, 0.35);
+  --brand-yellow-subtle: rgba(250, 172, 71, 0.16);
+  --brand-yellow-border: rgba(158, 115, 72, 0.4);
+
+  --brand-primary: var(--pantone-gold);
+  --brand-primary-hover: var(--pantone-gold-hover);
+  --brand-accent: var(--pantone-caramel);
+  --brand-gold: var(--pantone-gold);
+  --brand-gold-glow: rgba(250, 172, 71, 0.35);
 }
 
 /* Reglas base */
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   background-color: var(--brand-bg);
-  color: var(--brand-text);
+  color: var(--brand-ink);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: var(--brand-yellow);
-  color: #000000;
+  background-color: var(--pantone-forest-night);
+  color: var(--pantone-cream);
 }
 
-/* Utilidades de Glassmorphism e Identidad Terrazas */
+/* Utilidades de Glassmorphism e Identidad Terrazas (Base Nude) */
 .glass-nav {
-  background: rgba(11, 12, 14, 0.8);
+  background: rgba(231, 204, 175, 0.86);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--brand-border);
 }
 
 .glass-card {
-  background: rgba(18, 20, 26, 0.7);
+  background: var(--brand-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--brand-border);
 }
 
+.section-nude-soft {
+  background: linear-gradient(
+    180deg,
+    var(--pantone-nude) 0%,
+    var(--pantone-nude-light) 50%,
+    var(--pantone-nude) 100%
+  );
+}
+
+.section-earth {
+  background: linear-gradient(
+    180deg,
+    var(--pantone-nude) 0%,
+    var(--pantone-nude-deep) 50%,
+    var(--pantone-nude) 100%
+  );
+}
+
+.section-forest {
+  background: linear-gradient(
+    180deg,
+    var(--pantone-forest-night) 0%,
+    var(--pantone-forest-deep) 100%
+  );
+}
+
 .gold-gradient-text {
-  background: linear-gradient(135deg, #fff8e8 0%, #ffb303 50%, #e59e00 100%);
+  background: linear-gradient(
+    135deg,
+    var(--pantone-caramel) 0%,
+    var(--pantone-camel) 50%,
+    var(--pantone-caramel) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-text-light {
+  background: linear-gradient(
+    135deg,
+    var(--pantone-cream) 0%,
+    var(--pantone-gold) 55%,
+    var(--pantone-sandstone) 100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -83,14 +148,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--brand-bg);
+  background: var(--pantone-nude);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: var(--pantone-camel);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-yellow);
+  background: var(--pantone-caramel);
 }

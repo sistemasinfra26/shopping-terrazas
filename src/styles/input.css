@@ -1,48 +1,72 @@
 @import "tailwindcss";
 
-@theme {
-  --color-amber-200: #ffe8a3;
-  --color-amber-300: #ffd166;
-  --color-amber-400: #ffc22e;
-  --color-amber-500: #ffb303;
-  --color-amber-600: #e59e00;
-  --color-amber-700: #b87a00;
-  --color-amber-950: #382100;
-  --color-brand-yellow: #ffb303;
+@theme inline {
+  /* Paleta Pantone Oficial Shopping Terrazas (heredada desde :root en globals.css) */
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-surface-alt: var(--brand-surface-alt);
+  --color-brand-footer: var(--brand-footer);
+  --color-brand-forest: var(--pantone-forest-night);
+  --color-brand-forest-deep: var(--pantone-forest-deep);
+  --color-brand-elevated: var(--brand-elevated);
+  --color-brand-camel: var(--pantone-camel);
+  --color-brand-sandstone: var(--pantone-sandstone);
+  --color-brand-caramel: var(--pantone-caramel);
+  --color-brand-nude: var(--pantone-nude);
+  --color-brand-nude-light: var(--pantone-nude-light);
+  --color-brand-nude-deep: var(--pantone-nude-deep);
+  --color-brand-cream: var(--pantone-cream);
+  --color-brand-olive: var(--pantone-olive);
+  --color-brand-gold: var(--pantone-gold);
+  --color-brand-gold-hover: var(--pantone-gold-hover);
+  --color-brand-gold-dark: var(--pantone-gold-dark);
+  --color-brand-yellow: var(--pantone-gold);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-ink-muted: var(--brand-ink-muted);
+  --color-brand-ink-subtle: var(--brand-ink-subtle);
+
+  /* Mapeo armónico de escala amber hacia PANTONE 136 U & Sandstone */
+  --color-amber-200: var(--pantone-cream);
+  --color-amber-300: var(--pantone-nude);
+  --color-amber-400: var(--pantone-gold-hover);
+  --color-amber-500: var(--pantone-gold);
+  --color-amber-600: var(--pantone-gold-dark);
+  --color-amber-700: var(--pantone-camel);
+  --color-amber-950: var(--pantone-forest-night);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
   }
-  
+
   body {
-    background-color: #08090a;
-    color: #f3f4f6;
+    background-color: var(--brand-bg);
+    color: var(--brand-ink);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #ffb303;
-    color: #000000;
+    background-color: var(--pantone-forest-night);
+    color: var(--pantone-cream);
   }
 }
 
-/* Glassmorphism and modern UI helpers */
+/* Glassmorphism e Identidad Terrazas */
 .glass-nav {
-  background: rgba(11, 12, 14, 0.75);
+  background: rgba(231, 204, 175, 0.86);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--brand-border);
 }
 
 .glass-card {
-  background: rgba(18, 20, 24, 0.65);
+  background: var(--brand-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--brand-border);
 }
 
 .glass-card-hover {
@@ -50,24 +74,40 @@
 }
 
 .glass-card-hover:hover {
-  background: rgba(24, 27, 33, 0.85);
-  border-color: rgba(255, 179, 3, 0.4);
+  background: var(--pantone-nude-light);
+  border-color: var(--pantone-caramel);
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px -15px rgba(255, 179, 3, 0.12);
+  box-shadow: 0 20px 40px -15px rgba(119, 53, 1, 0.14);
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #FFF8E8 0%, #FFB303 50%, #E59E00 100%);
+  background: linear-gradient(
+    135deg,
+    var(--pantone-caramel) 0%,
+    var(--pantone-camel) 50%,
+    var(--pantone-caramel) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-text-light {
+  background: linear-gradient(
+    135deg,
+    var(--pantone-cream) 0%,
+    var(--pantone-gold) 55%,
+    var(--pantone-sandstone) 100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gold-glow {
-  box-shadow: 0 0 35px -5px rgba(255, 179, 3, 0.3);
+  box-shadow: 0 0 35px -5px var(--brand-yellow-glow);
 }
 
 .gold-glow-sm {
-  box-shadow: 0 0 15px -3px rgba(255, 179, 3, 0.35);
+  box-shadow: 0 0 15px -3px var(--brand-yellow-glow);
 }
 
 /* Custom sleek scrollbar */
@@ -76,14 +116,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #08090a;
+  background: var(--pantone-nude);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: var(--pantone-camel);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ffb303;
+  background: var(--pantone-caramel);
 }

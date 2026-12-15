@@ -1,11 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import Image from "next/image";
 import { MOVIES_DATA, MovieItem } from "@/data/mockData";
+import { urlForImage } from "@/sanity/lib/image";
 import { Film, Ticket, Calendar, Clock, Star, Sparkles, ArrowUpRight } from "./Icons";
 
-export function EntertainmentSection() {
+export interface EntertainmentSectionProps {
+  movies?: any[];
+  events?: any[];
+}
+
+export function EntertainmentSection({ movies, events }: EntertainmentSectionProps = {}) {
   const [selectedMovie, setSelectedMovie] = useState<MovieItem | null>(null);
 
   const weekendEvents = [
@@ -28,6 +34,42 @@ export function EntertainmentSection() {
       category: "Cine Exclusivo",
     },
   ];
+
+  const moviesList: MovieItem[] = useMemo(() => {
+    if (movies && movies.length > 0) {
+      return movies.map((m) => ({
+        id: m._id || m.slug,
+        title: m.titulo,
+        genre: m.genero || "Cine",
+        duration: m.duracion ? `${m.duracion} min` : "120 min",
+        format: ((m.formatos && m.formatos[0]) || "2D Digital") as any,
+        rating: m.clasificacion || "ATP",
+        image: m.poster
+          ? urlForImage(m.poster).url()
+          : "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80",
+        nextShowtime: m.horarios || "Consultar en boletería",
+      }));
+    }
+    return MOVIES_DATA;
+  }, [movies]);
+
+  const eventsList = useMemo(() => {
+    if (events && events.length > 0) {
+      return events.map((e) => ({
+        title: e.nombre,
+        day: e.fechaInicio
+          ? new Date(e.fechaInicio).toLocaleDateString("es-AR", {
+              weekday: "long",
+              hour: "2-digit",
+              minute: "2-digit",
+            })
+          : "Próximamente",
+        location: e.ubicacion || "Plaza Central",
+        category: e.categoria || "Evento",
+      }));
+    }
+    return weekendEvents;
+  }, [events]);
 
   return (
     <section id="entretenimiento" className="py-24 bg-[#0a0b0e] relative scroll-mt-20">
@@ -60,7 +102,7 @@ export function EntertainmentSection() {
 
         {/* Movie Billboard Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          {MOVIES_DATA.map((movie) => (
+          {moviesList.map((movie) => (
             <div
               key={movie.id}
               className="bg-[#121418] border border-white/[0.08] hover:border-amber-500/40 rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-amber-500/10 group flex flex-col justify-between"
@@ -125,7 +167,7 @@ export function EntertainmentSection() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {weekendEvents.map((evt, idx) => (
+            {eventsList.map((evt, idx) => (
               <div
                 key={idx}
                 className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-amber-500/30 transition-colors"

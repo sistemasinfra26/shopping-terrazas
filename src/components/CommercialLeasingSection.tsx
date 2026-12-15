@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { urlForImage } from "@/sanity/lib/image";
 import {
   Building2,
   Briefcase,
@@ -19,36 +20,87 @@ import {
   Mail,
 } from "./Icons";
 
-export function CommercialLeasingSection() {
-  const [activeTab, setActiveTab] = useState<"locales" | "gastronomia" | "islas" | "wellness">("locales");
-  const [formData, setFormData] = useState({
-    fullName: "",
-    brandName: "",
-    category: "moda",
-    sqm: "50-120",
-    phone: "",
-    email: "",
-    message: "",
-  });
-  const [submitted, setSubmitted] = useState(false);
-  const [isDownloading, setIsDownloading] = useState(false);
+export interface TipologiaEspacio {
+  id: string;
+  titulo: string;
+  metraje: string;
+  destaque?: string;
+  descripcion?: string;
+  imagen?: any;
+  caracteristicas?: string[];
+}
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (formData.brandName && formData.email) {
-      setSubmitted(true);
-    }
-  };
+export interface MetricaComercial {
+  etiqueta: string;
+  valor: string;
+  descripcion?: string;
+}
 
-  const handleDownloadBrochure = () => {
-    setIsDownloading(true);
-    setTimeout(() => {
-      setIsDownloading(false);
-      alert("¡Dossier Comercial de Shopping Terrazas descargado exitosamente!");
-    }, 1200);
-  };
+export interface BeneficioMarca {
+  titulo: string;
+  descripcion: string;
+}
 
-  const spaces = {
+export interface TraeTuMarcaData {
+  badge?: string;
+  titulo?: string;
+  subtitulo?: string;
+  metricas?: MetricaComercial[];
+  tipologiasEspacios?: TipologiaEspacio[];
+  beneficiosMarcas?: BeneficioMarca[];
+  telefonoComercial?: string;
+  emailComercial?: string;
+  brochurePdfUrl?: string;
+  textoBotonContacto?: string;
+}
+
+export interface CommercialLeasingSectionProps {
+  data?: TraeTuMarcaData | null;
+}
+
+export function CommercialLeasingSection({ data }: CommercialLeasingSectionProps = {}) {
+  const badgeText = data?.badge || "Comercialización Abierta • Locales & Franquicias";
+  const tituloText = data?.titulo || "Forma parte de Terrazas: Trae tu marca o franquicia";
+  const subtituloText =
+    data?.subtitulo ||
+    "El nuevo centro comercial y gastronómico diseñado para conectar tu negocio con un público de alto poder adquisitivo. Posiciona tu marca en un entorno exclusivo con más de 450.000 visitas mensuales estimadas.";
+  const telefonoComercial = data?.telefonoComercial || "+54 11 4890-2150 (Ext. 4)";
+  const emailComercial = data?.emailComercial || "comercial@shoppingterrazas.com";
+  const textoBotonContacto = data?.textoBotonContacto || "Postular mi Marca para este Espacio";
+
+  const defaultMetrics: MetricaComercial[] = [
+    {
+      etiqueta: "Tráfico Estimado",
+      valor: "+450K",
+      descripcion: "Visitantes mensuales proyectados en el corredor de mayor poder de compra.",
+    },
+    {
+      etiqueta: "Superficie Total",
+      valor: "35.000 m²",
+      descripcion: "Área comercial, gastronómica y de entretenimiento de primer nivel.",
+    },
+    {
+      etiqueta: "Ocupación Actual",
+      valor: "85%",
+      descripcion: "De los locales ya reservados por marcas de primera línea nacional e internacional.",
+    },
+    {
+      etiqueta: "Marketing Integral",
+      valor: "360°",
+      descripcion: "Campaña publicitaria multicanal de apertura y eventos de fidelización para clientes.",
+    },
+  ];
+
+  const metricsList = data?.metricas && data.metricas.length > 0 ? data.metricas : defaultMetrics;
+
+  const defaultSpacesRecord: Record<string, {
+    title: string;
+    size: string;
+    highlight: string;
+    description: string;
+    image: string;
+    features: string[];
+  }> = {
     locales: {
       title: "Locales Comerciales & Flagships",
       size: "80 a 800 m²",
@@ -107,11 +159,120 @@ export function CommercialLeasingSection() {
     },
   };
 
-  const currentSpace = spaces[activeTab];
+  // Si Sanity tiene tipologiasEspacios, mapearlas; si no, usar defaultSpacesRecord
+  const spacesList = React.useMemo(() => {
+    if (data?.tipologiasEspacios && data.tipologiasEspacios.length > 0) {
+      const mapped: Record<string, {
+        id: string;
+        title: string;
+        size: string;
+        highlight: string;
+        description: string;
+        image: string;
+        features: string[];
+      }> = {};
+      data.tipologiasEspacios.forEach((sp) => {
+        const idKey = sp.id || sp.titulo.toLowerCase().replace(/\s+/g, "-");
+        mapped[idKey] = {
+          id: idKey,
+          title: sp.titulo,
+          size: sp.metraje,
+          highlight: sp.destaque || "Espacio exclusivo",
+          description: sp.descripcion || "",
+          image: sp.imagen ? urlForImage(sp.imagen).url() : defaultSpacesRecord.locales.image,
+          features: sp.caracteristicas || [],
+        };
+      });
+      return mapped;
+    }
+    return defaultSpacesRecord;
+  }, [data?.tipologiasEspacios]);
+
+  const spaceKeys = Object.keys(spacesList);
+  const [activeTab, setActiveTab] = useState<string>(spaceKeys[0] || "locales");
+
+  const currentSpace = spacesList[activeTab] || spacesList[spaceKeys[0]] || defaultSpacesRecord.locales;
+
+  const defaultBenefits: BeneficioMarca[] = [
+    {
+      titulo: "Infraestructura 100% Garantizada",
+      descripcion:
+        "Generadores propios de energía de respaldo total para todo el centro comercial, fibra óptica dedicada para sistemas POS y muelles independientes para recepción de mercadería sin colapsos.",
+    },
+    {
+      titulo: "Seguridad & Gestión Integral",
+      descripcion:
+        "Equipo de seguridad privada 24 horas, más de 300 cámaras HD con analítica de flujo, brigada de primeros auxilios y gestión centralizada de residuos y reciclaje.",
+    },
+    {
+      titulo: "Acompañamiento en Ventas",
+      descripcion:
+        "Inclusión de tu local en el programa de fidelidad Club Terrazas, promociones bancarias financiadas por el shopping y activaciones periódicas en fechas clave (Navidad, Día de la Madre, Hot Sale).",
+    },
+  ];
+
+  const benefitsList = data?.beneficiosMarcas && data.beneficiosMarcas.length > 0 ? data.beneficiosMarcas : defaultBenefits;
+
+  const [formData, setFormData] = useState({
+    fullName: "",
+    brandName: "",
+    category: "moda",
+    sqm: "50-120",
+    monthlyRevenue: "",
+    phone: "",
+    email: "",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isDownloading, setIsDownloading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.brandName || !formData.email || !formData.monthlyRevenue) return;
+    setIsSubmitting(true);
+    setSubmitError(null);
+    try {
+      const response = await fetch("/api/comercial", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          targetEmail: emailComercial,
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result?.ok) {
+        setSubmitError(
+          result?.error ||
+            "No pudimos enviar automáticamente el correo en este momento."
+        );
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setSubmitError("Error de conexión al enviar la propuesta.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDownloadBrochure = () => {
+    if (data?.brochurePdfUrl) {
+      window.open(data.brochurePdfUrl, "_blank");
+      return;
+    }
+    setIsDownloading(true);
+    setTimeout(() => {
+      setIsDownloading(false);
+      alert("¡Dossier Comercial de Shopping Terrazas descargado exitosamente!");
+    }, 1200);
+  };
 
   return (
     <section id="locatarios" className="py-24 bg-gradient-to-b from-[#08090a] via-[#0f1014] to-[#08090a] relative scroll-mt-20 overflow-hidden">
-      {/* Decorative Golden Ambient Glows */}
+      {/* Luces Ambientales Corporativas en Oro (#FFB303) */}
       <div className="absolute top-10 left-1/4 w-[600px] h-[600px] bg-amber-500/10 blur-[180px] pointer-events-none -z-10" />
       <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-amber-600/10 blur-[160px] pointer-events-none -z-10" />
 
@@ -123,77 +284,57 @@ export function CommercialLeasingSection() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
             </span>
-            <span>Comercialización Abierta • Locales & Franquicias</span>
+            <span>{badgeText}</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.15]">
-            Forma parte de Terrazas:{" "}
-            <span className="gold-gradient-text drop-shadow-sm">Trae tu marca o franquicia</span>
+            {tituloText.includes(":") ? (
+              <>
+                {tituloText.split(":")[0]}:{" "}
+                <span className="gold-gradient-text drop-shadow-sm">
+                  {tituloText.split(":")[1]}
+                </span>
+              </>
+            ) : (
+              <span className="gold-gradient-text drop-shadow-sm">{tituloText}</span>
+            )}
           </h2>
 
           <p className="mt-4 text-base sm:text-lg text-zinc-300 leading-relaxed">
-            El nuevo centro comercial y gastronómico diseñado para conectar tu negocio con un público
-            de alto poder adquisitivo. Posiciona tu marca en un entorno exclusivo con más de{" "}
-            <strong className="text-amber-300 font-semibold">450.000 visitas mensuales estimadas</strong>.
+            {subtituloText}
           </p>
         </div>
 
-        {/* Commercial Highlights / The Investment Pitch */}
+        {/* Métricas Comerciales / Highlights */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-16">
-          <div className="glass-card p-6 rounded-3xl border border-white/[0.08] hover:border-amber-500/40 transition-all duration-300 group">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs uppercase font-bold tracking-wider text-amber-400">Tráfico Estimado</span>
-              <Users className="w-5 h-5 text-amber-400 group-hover:scale-110 transition-transform" />
-            </div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-white group-hover:text-amber-300 transition-colors">
-              +450K
-            </div>
-            <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
-              Visitantes mensuales proyectados en el corredor de mayor poder de compra.
-            </p>
-          </div>
-
-          <div className="glass-card p-6 rounded-3xl border border-white/[0.08] hover:border-amber-500/40 transition-all duration-300 group">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs uppercase font-bold tracking-wider text-amber-400">Superficie Total</span>
-              <Building2 className="w-5 h-5 text-amber-400 group-hover:scale-110 transition-transform" />
-            </div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-white group-hover:text-amber-300 transition-colors">
-              35.000 m²
-            </div>
-            <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
-              Área comercial, gastronómica y de entretenimiento de primer nivel.
-            </p>
-          </div>
-
-          <div className="glass-card p-6 rounded-3xl border border-white/[0.08] hover:border-amber-500/40 transition-all duration-300 group">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs uppercase font-bold tracking-wider text-amber-400">Ocupación Actual</span>
-              <TrendingUp className="w-5 h-5 text-amber-400 group-hover:scale-110 transition-transform" />
-            </div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-white group-hover:text-amber-300 transition-colors">
-              85%
-            </div>
-            <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
-              De los locales ya reservados por marcas de primera línea nacional e internacional.
-            </p>
-          </div>
-
-          <div className="glass-card p-6 rounded-3xl border border-white/[0.08] hover:border-amber-500/40 transition-all duration-300 group">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs uppercase font-bold tracking-wider text-amber-400">Marketing Integral</span>
-              <Sparkles className="w-5 h-5 text-amber-400 group-hover:scale-110 transition-transform" />
-            </div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-white group-hover:text-amber-300 transition-colors">
-              360°
-            </div>
-            <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
-              Campaña publicitaria multicanal de apertura y eventos de fidelización para clientes.
-            </p>
-          </div>
+          {metricsList.map((m, idx) => {
+            const icons = [Users, Building2, TrendingUp, Sparkles];
+            const IconComponent = icons[idx % icons.length];
+            return (
+              <div
+                key={idx}
+                className="glass-card p-6 rounded-3xl border border-white/[0.08] hover:border-amber-500/40 transition-all duration-300 group"
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs uppercase font-bold tracking-wider text-amber-400">
+                    {m.etiqueta}
+                  </span>
+                  <IconComponent className="w-5 h-5 text-amber-400 group-hover:scale-110 transition-transform" />
+                </div>
+                <div className="text-3xl sm:text-4xl font-extrabold text-white group-hover:text-amber-300 transition-colors">
+                  {m.valor}
+                </div>
+                {m.descripcion && (
+                  <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
+                    {m.descripcion}
+                  </p>
+                )}
+              </div>
+            );
+          })}
         </div>
 
-        {/* Space Formats Interactive Showcase */}
+        {/* Tipologías de Espacios Disponibles */}
         <div id="espacios" className="p-8 sm:p-10 rounded-3xl bg-[#12141a] border border-white/[0.09] shadow-2xl mb-16 scroll-mt-28">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between pb-8 border-b border-white/[0.08] gap-6">
             <div>
@@ -205,29 +346,25 @@ export function CommercialLeasingSection() {
               </h3>
             </div>
 
-            {/* Type selector tabs */}
+            {/* Selector de pestañas */}
             <div className="flex flex-wrap gap-2">
-              {[
-                { id: "locales", label: "Locales & Flagships" },
-                { id: "gastronomia", label: "Gastronomía & Rooftops" },
-                { id: "islas", label: "Islas & Stands" },
-                { id: "wellness", label: "Grandes Tiendas & Servicios" },
-              ].map((tab) => (
+              {Object.entries(spacesList).map(([key, sp]) => (
                 <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${activeTab === tab.id
-                    ? "bg-amber-500 text-zinc-950 shadow-md shadow-amber-500/30 scale-105"
-                    : "bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-white/[0.06]"
-                    }`}
+                  key={key}
+                  onClick={() => setActiveTab(key)}
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                    activeTab === key
+                      ? "bg-amber-500 text-zinc-950 shadow-md shadow-amber-500/30 scale-105"
+                      : "bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-white/[0.06]"
+                  }`}
                 >
-                  {tab.label}
+                  {sp.title}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Current Space Details Grid */}
+          {/* Detalle del Espacio Activo */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-8">
             <div className="lg:col-span-6 relative h-[320px] sm:h-[400px] rounded-2xl overflow-hidden border border-white/10 group shadow-xl">
               <Image
@@ -259,24 +396,26 @@ export function CommercialLeasingSection() {
                 </p>
               </div>
 
-              <div className="space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-400 block">
-                  Especificaciones Técnicas:
-                </span>
-                {currentSpace.features.map((feature, idx) => (
-                  <div key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-zinc-300">
-                    <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                    <span>{feature}</span>
-                  </div>
-                ))}
-              </div>
+              {currentSpace.features && currentSpace.features.length > 0 && (
+                <div className="space-y-3">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-400 block">
+                    Especificaciones Técnicas:
+                  </span>
+                  {currentSpace.features.map((feature, idx) => (
+                    <div key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-zinc-300">
+                      <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                      <span>{feature}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-4">
                 <a
                   href="#formulario-locatarios"
                   className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-amber-500/20"
                 >
-                  Postular mi Marca para este Espacio
+                  {textoBotonContacto}
                 </a>
                 <button
                   onClick={handleDownloadBrochure}
@@ -284,14 +423,20 @@ export function CommercialLeasingSection() {
                   className="px-5 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs sm:text-sm border border-white/10 flex items-center gap-2 transition-all cursor-pointer"
                 >
                   <Download className="w-4 h-4 text-amber-400" />
-                  <span>{isDownloading ? "Generando..." : "Descargar Plano & Dossier"}</span>
+                  <span>
+                    {isDownloading
+                      ? "Generando..."
+                      : data?.brochurePdfUrl
+                      ? "Descargar Dossier (PDF Oficial)"
+                      : "Descargar Plano & Dossier"}
+                  </span>
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Benefits for Brands & Franchises */}
+        {/* Beneficios para Marcas */}
         <div id="ventajas" className="mb-16 scroll-mt-28">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs uppercase font-bold tracking-widest text-amber-400 block mb-2">
@@ -303,47 +448,33 @@ export function CommercialLeasingSection() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="glass-card p-6 rounded-3xl border border-white/[0.08] hover:border-amber-500/30 transition-colors">
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
-                <Zap className="w-6 h-6" />
-              </div>
-              <h4 className="text-lg font-bold text-white mb-2">Infraestructura 100% Garantizada</h4>
-              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                Generadores propios de energía de respaldo total para todo el centro comercial, fibra óptica
-                dedicada para sistemas POS y muelles independientes para recepción de mercadería sin colapsos.
-              </p>
-            </div>
-
-            <div className="glass-card p-6 rounded-3xl border border-white/[0.08] hover:border-amber-500/30 transition-colors">
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h4 className="text-lg font-bold text-white mb-2">Seguridad & Gestión Integral</h4>
-              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                Equipo de seguridad privada 24 horas, más de 300 cámaras HD con analítica de flujo,
-                brigada de primeros auxilios y gestión centralizada de residuos y reciclaje.
-              </p>
-            </div>
-
-            <div className="glass-card p-6 rounded-3xl border border-white/[0.08] hover:border-amber-500/30 transition-colors">
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
-                <TrendingUp className="w-6 h-6" />
-              </div>
-              <h4 className="text-lg font-bold text-white mb-2">Acompañamiento en Ventas</h4>
-              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                Inclusión de tu local en el programa de fidelidad Club Terrazas, promociones bancarias
-                financiadas por el shopping y activaciones periódicas en fechas clave (Navidad, Día de la Madre, Hot Sale).
-              </p>
-            </div>
+            {benefitsList.map((ben, idx) => {
+              const icons = [Zap, ShieldCheck, TrendingUp];
+              const IconComponent = icons[idx % icons.length];
+              return (
+                <div
+                  key={idx}
+                  className="glass-card p-6 rounded-3xl border border-white/[0.08] hover:border-amber-500/30 transition-colors"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
+                    <IconComponent className="w-6 h-6" />
+                  </div>
+                  <h4 className="text-lg font-bold text-white mb-2">{ben.titulo}</h4>
+                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                    {ben.descripcion}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Commercial Lead Intake Form */}
+        {/* Formulario de Contacto Comercial */}
         <div id="formulario-locatarios" className="relative rounded-3xl overflow-hidden bg-[#13151b] border border-amber-500/40 p-8 sm:p-12 shadow-2xl">
           <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 blur-[140px] pointer-events-none -z-10" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left pitch */}
+            {/* Lado izquierdo: Información y líneas de contacto */}
             <div className="lg:col-span-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold uppercase mb-3">
                 <Briefcase className="w-3.5 h-3.5" />
@@ -364,7 +495,7 @@ export function CommercialLeasingSection() {
                   </div>
                   <div>
                     <span className="text-zinc-400 block text-[11px]">Línea directa Comercial:</span>
-                    <strong className="text-white text-sm">+54 11 4890-2150 (Ext. 4)</strong>
+                    <strong className="text-white text-sm">{telefonoComercial}</strong>
                   </div>
                 </div>
 
@@ -374,7 +505,7 @@ export function CommercialLeasingSection() {
                   </div>
                   <div>
                     <span className="text-zinc-400 block text-[11px]">Correo de Locaciones:</span>
-                    <strong className="text-white text-sm">comercial@shoppingterrazas.com</strong>
+                    <strong className="text-white text-sm">{emailComercial}</strong>
                   </div>
                 </div>
               </div>
@@ -386,7 +517,7 @@ export function CommercialLeasingSection() {
               </div>
             </div>
 
-            {/* Right Interactive Form */}
+            {/* Lado derecho: Formulario interactivo */}
             <div className="lg:col-span-7 bg-[#0b0c0f] border border-white/10 p-6 sm:p-8 rounded-2xl shadow-xl">
               {submitted ? (
                 <div className="py-12 text-center animate-in fade-in duration-300">
@@ -404,14 +535,14 @@ export function CommercialLeasingSection() {
                   <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <button
                       onClick={handleDownloadBrochure}
-                      className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center gap-2"
+                      className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center gap-2 cursor-pointer"
                     >
                       <Download className="w-4 h-4" />
                       <span>Descargar Dossier Comercial (PDF)</span>
                     </button>
                     <button
                       onClick={() => setSubmitted(false)}
-                      className="px-5 py-2.5 rounded-xl bg-zinc-800 text-zinc-300 hover:text-white text-xs font-semibold"
+                      className="px-5 py-2.5 rounded-xl bg-zinc-800 text-zinc-300 hover:text-white text-xs font-semibold cursor-pointer"
                     >
                       Enviar otra consulta
                     </button>
@@ -452,40 +583,51 @@ export function CommercialLeasingSection() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="text-xs font-semibold text-zinc-300 block mb-1.5">
-                        Rubro Comercial *
+                        Rubro o Categoría Comercial
                       </label>
                       <select
                         value={formData.category}
                         onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                         className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
                       >
-                        <option value="moda">Moda, Indumentaria & Calzado</option>
-                        <option value="gastronomia">Gastronomía, Café & Rooftop</option>
-                        <option value="belleza">Belleza, Cuidado & Estética</option>
-                        <option value="tecnologia">Tecnología, Audio & Telefonía</option>
-                        <option value="hogar">Hogar, Diseño & Deco</option>
-                        <option value="isla">Isla / Kiosco en Pasillo</option>
-                        <option value="servicios">Servicios / Salud / Fitness</option>
-                        <option value="otro">Otro rubro comercial</option>
+                        <option value="moda">Indumentaria & Calzado</option>
+                        <option value="gastronomia">Gastronomía & Cafetería</option>
+                        <option value="belleza">Belleza & Cuidado Personal</option>
+                        <option value="tecnologia">Tecnología & Telefonía</option>
+                        <option value="hogar">Hogar, Bazar & Diseño</option>
+                        <option value="servicios">Servicios & Entretenimiento</option>
                       </select>
                     </div>
 
                     <div>
                       <label className="text-xs font-semibold text-zinc-300 block mb-1.5">
-                        Superficie Requerida *
+                        Superficie Requerida (m² est.)
                       </label>
                       <select
                         value={formData.sqm}
                         onChange={(e) => setFormData({ ...formData, sqm: e.target.value })}
                         className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
                       >
-                        <option value="isla">Isla comercial (15 a 40 m²)</option>
-                        <option value="hasta-50">Local pequeño (Hasta 50 m²)</option>
-                        <option value="50-120">Local mediano estándar (50 a 120 m²)</option>
-                        <option value="120-250">Local grande o gastronómico (120 a 250 m²)</option>
-                        <option value="mas-250">Flagship o Megatienda (+250 m²)</option>
+                        <option value="15-45">Isla / Stand (15 a 45 m²)</option>
+                        <option value="50-120">Local Mediano (50 a 120 m²)</option>
+                        <option value="120-300">Local Grande / Gastronómico (120 a 300 m²)</option>
+                        <option value="300+">Tienda Insignia / Flagship (300+ m²)</option>
                       </select>
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-semibold text-zinc-300 block mb-1.5">
+                      Promedio de Facturación Mensual *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Ej: $ 15.000.000 ARS / mes"
+                      value={formData.monthlyRevenue}
+                      onChange={(e) => setFormData({ ...formData, monthlyRevenue: e.target.value })}
+                      className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors"
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -531,12 +673,19 @@ export function CommercialLeasingSection() {
                     />
                   </div>
 
+                  {submitError && (
+                    <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200">
+                      {submitError}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-500 text-zinc-950 font-bold text-sm shadow-xl shadow-amber-500/25 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                    disabled={isSubmitting}
+                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-500 disabled:opacity-60 text-zinc-950 font-bold text-sm shadow-xl shadow-amber-500/25 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Send className="w-4 h-4 text-zinc-950" />
-                    <span>Enviar Postulación Comercial</span>
+                    <span>{isSubmitting ? "Enviando propuesta..." : "Enviar Postulación Comercial"}</span>
                   </button>
 
                   <p className="text-[10px] text-zinc-500 text-center">
@@ -551,5 +700,3 @@ export function CommercialLeasingSection() {
     </section>
   );
 }
-
-

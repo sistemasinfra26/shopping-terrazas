@@ -22,25 +22,25 @@ export function ComingSoon() {
   return (
     <section
       aria-labelledby="coming-soon-title"
-      className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center"
+      className="section-earth relative flex flex-1 flex-col items-center justify-center border-y border-brand-camel/25 px-6 py-16 text-center"
     >
-      <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#ffb303]/35 bg-[#ffb303]/[0.08] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#ffb303]">
+      <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-caramel/35 bg-brand-surface px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-caramel shadow-sm">
         <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ffb303] opacity-60" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ffb303]" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-caramel opacity-60" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-caramel" />
         </span>
         Estamos trabajando
       </div>
-      <h1
+      <h2
         id="coming-soon-title"
-        className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl"
+        className="text-4xl font-extrabold tracking-tight text-brand-ink sm:text-6xl"
       >
         Próximamente
-      </h1>
+      </h2>
       <p
         aria-live="polite"
         aria-atomic="true"
-        className="mt-4 min-h-7 text-base text-zinc-300 sm:text-lg"
+        className="mt-4 min-h-7 text-base font-medium text-brand-ink-muted sm:text-lg"
       >
         {announcements[announcementIndex]}
       </p>

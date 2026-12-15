@@ -2,9 +2,24 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Mail, Instagram, CheckCircle2, ArrowUpRight, Briefcase } from "./Icons";
+import Link from "next/link";
+import { Mail, Instagram, CheckCircle2 } from "./Icons";
 
-export function Footer() {
+export interface FooterProps {
+  infoGeneral?: {
+    nombre?: string;
+    direccion?: string;
+    telefono?: string;
+    whatsapp?: string;
+    emailContacto?: string;
+    emailComercial?: string;
+    instagramUrl?: string;
+    facebookUrl?: string;
+    linkedinUrl?: string;
+  } | null;
+}
+
+export function Footer({ infoGeneral }: FooterProps = {}) {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -19,17 +34,20 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#050607] border-t border-white/[0.08] relative pt-16 pb-12 overflow-hidden">
-      {/* Decorative top amber line glow in exact logo yellow (#FFB303) */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-[#ffb303]/50 to-transparent" />
+    <footer className="bg-brand-footer border-t border-brand-camel/30 relative pt-16 pb-12 overflow-hidden text-brand-cream">
+      {/* Línea superior decorativa en Pantone 136 U & Sandstone */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-brand-gold/65 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-white/[0.07]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-brand-nude/15">
           {/* Brand Info */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-xl bg-black/50 p-1 border border-[#ffb303]/40 shadow-lg shadow-[#ffb303]/10">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-3 mb-4 group transition-opacity hover:opacity-90"
+              >
+                <div className="w-12 h-12 rounded-xl bg-brand-forest-deep p-1 border border-brand-gold/45 shadow-lg shadow-black/20">
                   <Image
                     src="/logo.png"
                     alt="Shopping Terrazas"
@@ -39,106 +57,98 @@ export function Footer() {
                   />
                 </div>
                 <div>
-                  <h3 className="text-xl font-extrabold text-white tracking-tight">
+                  <h3 className="text-xl font-extrabold text-brand-cream tracking-tight group-hover:text-brand-gold transition-colors">
                     Shopping Terrazas
                   </h3>
-                  <span className="text-[11px] uppercase tracking-widest text-[#ffb303] font-semibold">
+                  <span className="text-[11px] uppercase tracking-widest text-brand-gold font-semibold">
                     Portal Oficial • Próximamente
                   </span>
                 </div>
-              </div>
+              </Link>
 
-              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-sm">
-                El nuevo centro comercial de vanguardia en la zona norte. Más de
-                35.000 m² diseñados con arquitectura al aire libre, terrazas
+              <p className="text-xs sm:text-sm text-brand-nude/85 leading-relaxed max-w-sm">
+                El nuevo centro comercial de vanguardia en Santiago del Estero. Más de
+                32.000 m² diseñados con arquitectura al aire libre, terrazas
                 gastronómicas y una experiencia única.
               </p>
             </div>
 
             <div className="mt-6 flex items-center gap-3">
               <a
-                href="https://www.instagram.com/shoppingterrazas/"
+                href={infoGeneral?.instagramUrl || "https://www.instagram.com/shoppingterrazas/"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-[#ffb303] hover:border-[#ffb303]/40 transition-colors"
+                className="w-9 h-9 rounded-xl bg-brand-forest-deep border border-brand-nude/20 flex items-center justify-center text-brand-nude hover:text-brand-gold hover:border-brand-gold/50 transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="w-4 h-4" />
               </a>
               <a
-                href="https://www.linkedin.com/company/shopping-terrazas/"
+                href={infoGeneral?.linkedinUrl || "https://www.linkedin.com/company/shopping-terrazas/"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-[#ffb303] hover:border-[#ffb303]/40 transition-colors font-bold text-xs"
+                className="w-9 h-9 rounded-xl bg-brand-forest-deep border border-brand-nude/20 flex items-center justify-center text-brand-nude hover:text-brand-gold hover:border-brand-gold/50 transition-colors font-bold text-xs"
                 aria-label="LinkedIn"
               >
                 in
               </a>
               <a
-                href="mailto:rrhh@shoppingterrazas.com"
-                title="rrhh@shoppingterrazas.com"
-                className="w-9 h-9 rounded-xl bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-[#ffb303] hover:border-[#ffb303]/40 transition-colors"
-                aria-label="Email de Recursos Humanos"
+                href={`mailto:${infoGeneral?.emailContacto || "rrhh@shoppingterrazas.com"}`}
+                title={infoGeneral?.emailContacto || "rrhh@shoppingterrazas.com"}
+                className="w-9 h-9 rounded-xl bg-brand-forest-deep border border-brand-nude/20 flex items-center justify-center text-brand-nude hover:text-brand-gold hover:border-brand-gold/50 transition-colors"
+                aria-label="Email de Contacto"
               >
                 <Mail className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Navigation Links: Secciones activas */}
+          {/* Navigation Links */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#ffb303] mb-4">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-brand-gold mb-4">
               Navegación
             </h4>
-            <ul className="flex flex-col gap-3 text-xs sm:text-sm text-zinc-400">
+            <ul className="flex flex-col gap-3 text-xs sm:text-sm text-brand-nude/85">
               <li>
-                <a href="#inicio" className="hover:text-white transition-colors">
+                <Link href="/" className="hover:text-brand-cream transition-colors">
                   Inicio
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#trabaja-con-nosotros"
-                  className="text-zinc-300 hover:text-[#ffb303] transition-colors flex items-center gap-1.5"
+                <Link
+                  href="/trabaja-con-nosotros"
+                  className="text-brand-nude hover:text-brand-gold transition-colors flex items-center gap-1.5"
                 >
                   <span>Trabajá con Nosotros</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#ffb303]/15 text-[#ffb303] border border-[#ffb303]/30 font-semibold">
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-brand-gold/15 text-brand-gold border border-brand-gold/35 font-semibold">
                     HiringRoom
                   </span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="mailto:rrhh@shoppingterrazas.com"
-                  className="hover:text-white transition-colors"
+                <Link
+                  href="/trae-tu-marca"
+                  className="hover:text-brand-cream transition-colors"
                 >
-                  Contacto de Selección
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:comercial@shoppingterrazas.com"
-                  className="hover:text-white transition-colors"
-                >
-                  Contacto Comercial
-                </a>
+                  Traé tu Marca (Comercial)
+                </Link>
               </li>
             </ul>
           </div>
 
           {/* Newsletter Column */}
           <div className="lg:col-span-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#ffb303] mb-2">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-brand-gold mb-2">
               Novedades &amp; Avances de Obra
             </h4>
-            <p className="text-xs text-zinc-400 mb-4 leading-relaxed">
+            <p className="text-xs text-brand-nude/85 mb-4 leading-relaxed">
               Suscribite para recibir noticias del lanzamiento, avances del
-              emprendimiento y aperturas comerciales exclusivas.
+              proyecto y aperturas comerciales exclusivas.
             </p>
 
             {subscribed ? (
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <div className="flex items-center gap-2 p-3 rounded-xl bg-brand-forest-deep border border-brand-olive/50 text-brand-cream text-xs">
+                <CheckCircle2 className="w-4 h-4 text-brand-gold" />
                 <span>¡Gracias por suscribirte a nuestras novedades!</span>
               </div>
             ) : (
@@ -150,16 +160,16 @@ export function Footer() {
                     placeholder="tu@email.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="flex-1 bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#ffb303] transition-colors"
+                    className="flex-1 bg-brand-forest-deep border border-brand-nude/20 rounded-xl px-3.5 py-2 text-xs text-brand-cream placeholder-brand-nude/50 focus:outline-none focus:border-brand-gold transition-colors"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#ffb303] to-[#e59e00] text-zinc-950 font-bold text-xs hover:from-[#ffc22e] hover:to-[#ffb303] transition-all cursor-pointer shadow-md shadow-[#ffb303]/20"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark text-brand-forest font-bold text-xs hover:from-brand-gold-hover hover:to-brand-gold transition-all cursor-pointer shadow-md"
                   >
                     Suscribirme
                   </button>
                 </div>
-                <span className="text-[10px] text-zinc-500">
+                <span className="text-[10px] text-brand-nude/60">
                   Sin spam. Podés darte de baja en cualquier momento.
                 </span>
               </form>
@@ -168,14 +178,24 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright & Legal */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-nude/65">
           <p>
             © {new Date().getFullYear()} Shopping Terrazas. Todos los derechos reservados.
           </p>
           <div className="flex items-center gap-6 text-[11px]">
-            <span>Términos y Condiciones</span>
-            <span>Políticas de Privacidad</span>
-            <span className="text-zinc-600">v0.2.0</span>
+            <Link
+              href="/terminos-y-condiciones"
+              className="hover:text-brand-gold transition-colors"
+            >
+              Términos y Condiciones
+            </Link>
+            <Link
+              href="/politicas-de-privacidad"
+              className="hover:text-brand-gold transition-colors"
+            >
+              Políticas de Privacidad
+            </Link>
+            <span className="text-brand-sandstone">v0.2.0</span>
           </div>
         </div>
       </div>

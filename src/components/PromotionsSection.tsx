@@ -1,12 +1,31 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { PROMOTIONS_DATA } from "@/data/mockData";
 import { Tag, CreditCard, Sparkles, CheckCircle2, Star, ArrowUpRight } from "./Icons";
 
-export function PromotionsSection() {
+export interface PromotionsSectionProps {
+  promotions?: any[];
+}
+
+export function PromotionsSection({ promotions }: PromotionsSectionProps = {}) {
   const [clubEmail, setClubEmail] = useState("");
   const [clubSubmitted, setClubSubmitted] = useState(false);
+
+  const promosList = useMemo(() => {
+    if (promotions && promotions.length > 0) {
+      return promotions.map((p) => ({
+        id: p._id || p.slug,
+        bank: p.bancos || (p.local?.nombre ? `Local ${p.local.nombre}` : "Beneficio"),
+        discount: p.descuento || "Beneficio Exclusivo",
+        installments: p.titulo,
+        days: p.destacada ? "Destacada" : "Vigente",
+        category: p.terminos || "Promoción Especial",
+        badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+      }));
+    }
+    return PROMOTIONS_DATA;
+  }, [promotions]);
 
   const handleClubSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +57,7 @@ export function PromotionsSection() {
 
         {/* Bank Promotions Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {PROMOTIONS_DATA.map((promo) => (
+          {promosList.map((promo) => (
             <div
               key={promo.id}
               className="glass-card p-6 rounded-3xl border border-white/[0.08] hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-1 group flex flex-col justify-between"

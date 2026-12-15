@@ -21,12 +21,12 @@ export function Navbar({ onOpenMapModal, onOpenHoursModal }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Solo las dos secciones activas actualmente en la landing
   const navLinks = [
-    { label: "Inicio", href: "#inicio" },
+    { label: "Inicio", href: "/" },
+    { label: "Traé tu Marca", href: "/#trae-tu-marca" },
     {
       label: "Trabajá con Nosotros",
-      href: "#trabaja-con-nosotros",
+      href: "/#trabaja-con-nosotros",
       highlight: true,
     },
   ];
@@ -35,18 +35,18 @@ export function Navbar({ onOpenMapModal, onOpenHoursModal }: NavbarProps) {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         isScrolled
-          ? "bg-[#090a0cb3] backdrop-blur-xl border-b border-white/[0.08] shadow-2xl shadow-black/40 py-3"
-          : "bg-[#090a0c80] backdrop-blur-md border-b border-white/[0.04] py-4"
+          ? "bg-brand-bg/92 backdrop-blur-xl border-b border-brand-camel/25 shadow-lg shadow-brand-forest/10 py-3"
+          : "bg-brand-bg/80 backdrop-blur-md border-b border-brand-camel/15 py-4"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo e Identidad de Marca */}
           <a
-            href="#inicio"
+            href="/"
             className="flex items-center gap-3 group transition-transform duration-200 active:scale-95"
           >
-            <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-black/40 p-1 border border-[#ffb303]/40 group-hover:border-[#ffb303] transition-colors shadow-lg shadow-[#ffb303]/15">
+            <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-brand-forest p-1 border border-brand-gold/60 group-hover:border-brand-caramel transition-colors shadow-md shadow-brand-forest/15">
               <Image
                 src="/logo.png"
                 alt="Shopping Terrazas Isotipo"
@@ -57,26 +57,26 @@ export function Navbar({ onOpenMapModal, onOpenHoursModal }: NavbarProps) {
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-lg font-bold tracking-tight text-white group-hover:text-[#ffb303] transition-colors flex items-center gap-1.5">
+              <span className="text-lg font-bold tracking-tight text-brand-ink group-hover:text-brand-caramel transition-colors flex items-center gap-1.5">
                 Shopping Terrazas
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ffb303] inline-block animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-caramel inline-block animate-pulse" />
               </span>
-              <span className="text-[10px] uppercase tracking-widest text-zinc-400 font-medium">
+              <span className="text-[10px] uppercase tracking-widest text-brand-ink-subtle font-semibold">
                 Portal Oficial • Próximamente
               </span>
             </div>
           </a>
 
-          {/* Enlaces de Navegación (Solo las dos secciones activas) */}
-          <nav className="hidden md:flex items-center gap-1.5 bg-zinc-900/60 p-1.5 rounded-full border border-white/[0.06] backdrop-blur-md">
+          {/* Enlaces de Navegación */}
+          <nav className="hidden md:flex items-center gap-1.5 bg-brand-surface/85 p-1.5 rounded-full border border-brand-camel/25 backdrop-blur-md shadow-sm">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 className={`px-4 py-2 rounded-full text-xs xl:text-sm font-medium transition-all duration-200 ${
                   link.highlight
-                    ? "bg-[#ffb303]/15 text-[#ffb303] border border-[#ffb303]/40 hover:bg-[#ffb303] hover:text-zinc-950 font-semibold shadow-sm shadow-[#ffb303]/10"
-                    : "text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+                    ? "bg-brand-forest text-brand-cream border border-brand-forest hover:bg-brand-caramel hover:border-brand-caramel font-semibold shadow-sm"
+                    : "text-brand-ink hover:text-brand-caramel hover:bg-brand-camel/10"
                 }`}
               >
                 {link.label}
@@ -87,10 +87,10 @@ export function Navbar({ onOpenMapModal, onOpenHoursModal }: NavbarProps) {
           {/* Botón de Acción Principal (Desktop) */}
           <div className="hidden md:flex items-center gap-3">
             <a
-              href="#trabaja-con-nosotros"
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#ffb303] to-[#e59e00] hover:from-[#ffc22e] hover:to-[#ffb303] text-zinc-950 font-semibold text-xs lg:text-sm tracking-wide shadow-lg shadow-[#ffb303]/20 hover:shadow-[#ffb303]/40 active:scale-95 transition-all duration-200 cursor-pointer"
+              href="/#trabaja-con-nosotros"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark hover:from-brand-gold-hover hover:to-brand-gold text-brand-forest font-bold text-xs lg:text-sm tracking-wide shadow-md shadow-brand-camel/20 hover:shadow-brand-camel/35 active:scale-95 transition-all duration-200 cursor-pointer"
             >
-              <Briefcase className="w-4 h-4 text-zinc-950" />
+              <Briefcase className="w-4 h-4 text-brand-forest" />
               <span>Oportunidades Laborales</span>
             </a>
           </div>
@@ -98,15 +98,15 @@ export function Navbar({ onOpenMapModal, onOpenHoursModal }: NavbarProps) {
           {/* Botón de Menú Móvil (Hamburguesa) */}
           <div className="flex items-center gap-2 md:hidden">
             <a
-              href="#trabaja-con-nosotros"
-              className="p-2 rounded-xl bg-[#ffb303]/20 text-[#ffb303] border border-[#ffb303]/30"
+              href="/#trabaja-con-nosotros"
+              className="p-2 rounded-xl bg-brand-forest text-brand-gold border border-brand-forest"
               aria-label="Ver oportunidades laborales"
             >
               <Briefcase className="w-5 h-5" />
             </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl bg-zinc-900 text-zinc-200 border border-white/10 hover:text-white hover:bg-zinc-800 transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-brand-surface text-brand-ink border border-brand-camel/25 hover:bg-brand-elevated transition-colors cursor-pointer"
               aria-label="Abrir menú"
             >
               {mobileMenuOpen ? (
@@ -121,7 +121,7 @@ export function Navbar({ onOpenMapModal, onOpenHoursModal }: NavbarProps) {
 
       {/* Menú Desplegable Móvil */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-[65px] bg-[#0c0d10fa] backdrop-blur-2xl border-b border-white/10 px-6 py-6 shadow-2xl transition-all animate-in fade-in slide-in-from-top-4 duration-200">
+        <div className="md:hidden fixed inset-x-0 top-[65px] bg-brand-surface/98 backdrop-blur-2xl border-b border-brand-camel/25 px-6 py-6 shadow-2xl transition-all animate-in fade-in slide-in-from-top-4 duration-200">
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <a
@@ -130,25 +130,25 @@ export function Navbar({ onOpenMapModal, onOpenHoursModal }: NavbarProps) {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between py-3 px-3.5 rounded-xl text-sm font-medium transition-colors ${
                   link.highlight
-                    ? "bg-[#ffb303]/15 text-[#ffb303] border border-[#ffb303]/30 font-semibold"
-                    : "text-zinc-200 hover:text-[#ffb303] hover:bg-white/[0.04]"
+                    ? "bg-brand-forest text-brand-cream font-semibold"
+                    : "text-brand-ink hover:text-brand-caramel hover:bg-brand-camel/10"
                 }`}
               >
                 <span className="flex items-center gap-2">
                   {link.highlight && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#ffb303] animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse" />
                   )}
                   {link.label}
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-zinc-500" />
+                <ArrowUpRight className="w-4 h-4 text-brand-camel" />
               </a>
             ))}
 
-            <div className="pt-2 flex flex-col gap-2 border-t border-white/[0.08] mt-1">
+            <div className="pt-2 flex flex-col gap-2 border-t border-brand-camel/20 mt-1">
               <a
-                href="#trabaja-con-nosotros"
+                href="/#trabaja-con-nosotros"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-[#ffb303] to-[#e59e00] text-zinc-950 font-bold text-sm shadow-lg shadow-[#ffb303]/25"
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r from-brand-gold to-brand-gold-dark text-brand-forest font-bold text-sm shadow-md shadow-brand-camel/25"
               >
                 <Briefcase className="w-4 h-4" />
                 <span>Ver Búsquedas en HiringRoom</span>

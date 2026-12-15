@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffb303",
+  themeColor: "#e7ccaf",
 };
 
 export default function RootLayout({
@@ -57,7 +57,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className="scroll-smooth">
-      <body className="min-h-screen flex flex-col bg-[#0b0c0e] text-zinc-100 antialiased selection:bg-amber-400 selection:text-black">
+      <body className="min-h-screen flex flex-col bg-brand-bg text-brand-ink antialiased selection:bg-brand-forest selection:text-brand-cream">
         {children}
       </body>
     </html>
