@@ -59,10 +59,9 @@ export function Hero({ banner }: HeroProps = {}) {
             banner.subtitulo
           ) : (
             <>
-              Súmate al nuevo centro comercial de vanguardia en la zona sur de la ciudad. Más de{" "}
-              <strong className="font-bold text-brand-ink">32.000 m²</strong> diseñados para captar un flujo
-              proyectado de <strong className="font-bold text-brand-caramel">+250.000 visitantes mensuales</strong>{" "}
-              con alto poder adquisitivo. Espacios disponibles para locales, gastronomía e islas comerciales.
+              Súmate al nuevo centro comercial de vanguardia en la zona sur de la ciudad. Con{" "}
+              <strong className="font-bold text-brand-ink">22.000 m²</strong> diseñados para captar alto flujo
+              de <strong className="font-bold text-brand-caramel">visitantes al mes</strong>{" "}. Espacios disponibles para locales, gastronomía e islas comerciales.
             </>
           )}
         </p>
