@@ -67,9 +67,8 @@ export function Footer({ infoGeneral }: FooterProps = {}) {
               </Link>
 
               <p className="text-xs sm:text-sm text-brand-nude/85 leading-relaxed max-w-sm">
-                El nuevo centro comercial de vanguardia en Santiago del Estero. Más de
-                32.000 m² diseñados con arquitectura al aire libre, terrazas
-                gastronómicas y una experiencia única.
+                El nuevo centro comercial de vanguardia en la zona sur de Santiago del Estero.
+                22.000 m² diseñados y cubiertos para ofrecer una propuesta comercial única.
               </p>
             </div>
 
