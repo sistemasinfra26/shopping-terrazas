@@ -13,7 +13,7 @@ export interface HeroProps {
 }
 
 export function Hero({ banner }: HeroProps = {}) {
-  const imageUrl = banner?.imagenDesktop
+  const imageUrl = banner?.imagenDesktop?.asset
     ? urlForImage(banner.imagenDesktop).url()
     : "/hero-shopping-terrazas.webp";
 
@@ -43,13 +43,12 @@ export function Hero({ banner }: HeroProps = {}) {
           </div>
         )}
 
-        <h1 className="max-w-5xl text-4xl font-extrabold leading-tight tracking-tight text-brand-ink sm:text-6xl md:text-7xl">
+        <h1 className="max-w-5xl text-3xl font-extrabold leading-tight tracking-tight text-brand-ink sm:text-5xl md:text-6xl">
           {banner?.titulo ? (
             banner.titulo
           ) : (
             <>
-              El escenario ideal para expandir y{" "}
-              <span className="gold-gradient-text">hacer brillar tu marca</span>
+              <span className="gold-gradient-text">Shopping Terrazas</span>, el nuevo centro comercial de la zona sur de Santiago del Estero, nace como un espacio de encuentro, consumo y entretenimiento.
             </>
           )}
         </h1>
@@ -59,12 +58,19 @@ export function Hero({ banner }: HeroProps = {}) {
             banner.subtitulo
           ) : (
             <>
-              Súmate al nuevo centro comercial de vanguardia en la zona sur de la ciudad. Con{" "}
-              <strong className="font-bold text-brand-ink">22.000 m²</strong> diseñados para captar alto flujo
-              de <strong className="font-bold text-brand-caramel">visitantes al mes</strong>{" "}. Espacios disponibles para locales, gastronomía e islas comerciales.
+              Con <strong className="font-bold text-brand-ink">22.000 m²</strong>, una ubicación estratégica y una propuesta comercial innovadora, ofrecemos nuevas oportunidades de expansión y posicionamiento para marcas locales y nacionales.
             </>
           )}
         </p>
+
+        {!banner?.subtitulo && (
+          <a
+            href="#espacios"
+            className="mt-5 inline-flex items-center justify-center rounded-full border border-brand-caramel/30 bg-brand-surface/90 px-5 py-2.5 text-sm font-semibold text-brand-caramel shadow-sm transition-all duration-200 hover:border-brand-caramel hover:bg-brand-forest hover:text-brand-cream sm:text-base"
+          >
+            Descubrí nuestros espacios disponibles para locales comerciales, propuestas gastronómicas e islas.
+          </a>
+        )}
 
         {banner?.enlace && banner?.textoBoton && (
           <a

@@ -217,6 +217,7 @@ export function CommercialLeasingSection({ data }: CommercialLeasingSectionProps
     fullName: "",
     brandName: "",
     category: "moda",
+    customCategory: "",
     sqm: "50-120",
     monthlyRevenue: "",
     phone: "",
@@ -246,7 +247,7 @@ export function CommercialLeasingSection({ data }: CommercialLeasingSectionProps
       if (!response.ok || !result?.ok) {
         setSubmitError(
           result?.error ||
-            "No pudimos enviar automáticamente el correo en este momento."
+          "No pudimos enviar automáticamente el correo en este momento."
         );
         return;
       }
@@ -352,11 +353,10 @@ export function CommercialLeasingSection({ data }: CommercialLeasingSectionProps
                 <button
                   key={key}
                   onClick={() => setActiveTab(key)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
-                    activeTab === key
-                      ? "bg-amber-500 text-zinc-950 shadow-md shadow-amber-500/30 scale-105"
-                      : "bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-white/[0.06]"
-                  }`}
+                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${activeTab === key
+                    ? "bg-amber-500 text-zinc-950 shadow-md shadow-amber-500/30 scale-105"
+                    : "bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border border-white/[0.06]"
+                    }`}
                 >
                   {sp.title}
                 </button>
@@ -375,9 +375,6 @@ export function CommercialLeasingSection({ data }: CommercialLeasingSectionProps
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#12141a] via-transparent to-black/30" />
-              <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-amber-500/40 text-amber-300 text-xs font-bold">
-                Metraje: {currentSpace.size}
-              </div>
               <div className="absolute bottom-4 left-4 right-4">
                 <span className="text-xs uppercase tracking-wider text-amber-400 font-semibold">
                   {currentSpace.highlight}
@@ -427,8 +424,8 @@ export function CommercialLeasingSection({ data }: CommercialLeasingSectionProps
                     {isDownloading
                       ? "Generando..."
                       : data?.brochurePdfUrl
-                      ? "Descargar Dossier (PDF Oficial)"
-                      : "Descargar Plano & Dossier"}
+                        ? "Descargar Dossier (PDF Oficial)"
+                        : "Descargar Plano & Dossier"}
                   </span>
                 </button>
               </div>
@@ -596,7 +593,17 @@ export function CommercialLeasingSection({ data }: CommercialLeasingSectionProps
                         <option value="tecnologia">Tecnología & Telefonía</option>
                         <option value="hogar">Hogar, Bazar & Diseño</option>
                         <option value="servicios">Servicios & Entretenimiento</option>
+                        <option value="otros">Otros</option>
                       </select>
+                      {formData.category === "otros" && (
+                        <input
+                          type="text"
+                          placeholder="Especificar rubro o actividad"
+                          value={formData.customCategory}
+                          onChange={(e) => setFormData({ ...formData, customCategory: e.target.value })}
+                          className="mt-2 w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors"
+                        />
+                      )}
                     </div>
 
                     <div>
@@ -608,7 +615,7 @@ export function CommercialLeasingSection({ data }: CommercialLeasingSectionProps
                         onChange={(e) => setFormData({ ...formData, sqm: e.target.value })}
                         className="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
                       >
-                        <option value="15-45">Isla / Stand (15 a 45 m²)</option>
+                        <option value="15-45">Isla / Stand (6,00 m²)</option>
                         <option value="50-120">Local Mediano (50 a 120 m²)</option>
                         <option value="120-300">Local Grande / Gastronómico (120 a 300 m²)</option>
                         <option value="300+">Tienda Insignia / Flagship (300+ m²)</option>

@@ -56,8 +56,6 @@
     --text-5xl--line-height: 1;
     --text-6xl: 3.75rem;
     --text-6xl--line-height: 1;
-    --text-7xl: 4.5rem;
-    --text-7xl--line-height: 1;
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
@@ -1237,12 +1235,6 @@
       background-color: color-mix(in oklab, var(--pantone-forest-deep) 85%, transparent);
     }
   }
-  .bg-brand-forest-deep\/90 {
-    background-color: var(--pantone-forest-deep);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--pantone-forest-deep) 90%, transparent);
-    }
-  }
   .bg-brand-forest\/70 {
     background-color: var(--pantone-forest-night);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1295,6 +1287,12 @@
     background-color: var(--brand-surface);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--brand-surface) 85%, transparent);
+    }
+  }
+  .bg-brand-surface\/90 {
+    background-color: var(--brand-surface);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--brand-surface) 90%, transparent);
     }
   }
   .bg-brand-surface\/98 {
@@ -2316,6 +2314,9 @@
     .hover\:bg-brand-elevated:hover {
       background-color: var(--brand-elevated);
     }
+    .hover\:bg-brand-forest:hover {
+      background-color: var(--pantone-forest-night);
+    }
     .hover\:bg-brand-gold:hover {
       background-color: var(--pantone-gold);
     }
@@ -2581,10 +2582,6 @@
     .md\:text-6xl {
       font-size: var(--text-6xl);
       line-height: var(--tw-leading, var(--text-6xl--line-height));
-    }
-    .md\:text-7xl {
-      font-size: var(--text-7xl);
-      line-height: var(--tw-leading, var(--text-7xl--line-height));
     }
   }
   @media (width >= 64rem) {

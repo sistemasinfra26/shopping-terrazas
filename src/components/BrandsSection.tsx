@@ -260,6 +260,7 @@ export function BrandsSection({ data }: BrandsSectionProps = {}) {
     fullName: "",
     brandName: "",
     category: "moda",
+    customCategory: "",
     sqm: "50-120",
     monthlyRevenue: "",
     phone: "",
@@ -276,11 +277,15 @@ export function BrandsSection({ data }: BrandsSectionProps = {}) {
     const subject = encodeURIComponent(
       `Propuesta Comercial: ${formData.brandName || "Nueva Marca"} - Shopping Terrazas`
     );
+    const categoryDisplay =
+      formData.category === "otros" && formData.customCategory.trim()
+        ? `Otros (${formData.customCategory.trim()})`
+        : formData.category;
     const body = encodeURIComponent(
       [
         `Nombre y Apellido: ${formData.fullName}`,
         `Marca o Franquicia: ${formData.brandName}`,
-        `Rubro / Categoría: ${formData.category}`,
+        `Rubro / Categoría: ${categoryDisplay}`,
         `Superficie Requerida: ${formData.sqm}`,
         `Promedio de Facturación Mensual: ${formData.monthlyRevenue}`,
         `Teléfono / WhatsApp: ${formData.phone}`,
@@ -313,7 +318,7 @@ export function BrandsSection({ data }: BrandsSectionProps = {}) {
       if (!response.ok || !result?.ok) {
         setSubmitError(
           result?.error ||
-            "No pudimos enviar automáticamente el correo en este momento. Podés enviarlo directamente con tu cliente de correo."
+          "No pudimos enviar automáticamente el correo en este momento. Podés enviarlo directamente con tu cliente de correo."
         );
         return;
       }
@@ -439,11 +444,10 @@ export function BrandsSection({ data }: BrandsSectionProps = {}) {
                   <button
                     key={key}
                     onClick={() => setActiveTab(key)}
-                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
-                      resolvedActiveTab === key
-                        ? "bg-brand-gold text-brand-forest shadow-md shadow-brand-gold/30 scale-105"
-                        : "bg-brand-forest-deep/80 hover:bg-brand-olive/40 text-brand-nude border border-brand-nude/15"
-                    }`}
+                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${resolvedActiveTab === key
+                      ? "bg-brand-gold text-brand-forest shadow-md shadow-brand-gold/30 scale-105"
+                      : "bg-brand-forest-deep/80 hover:bg-brand-olive/40 text-brand-nude border border-brand-nude/15"
+                      }`}
                   >
                     {sp.title}
                   </button>
@@ -462,11 +466,6 @@ export function BrandsSection({ data }: BrandsSectionProps = {}) {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-forest-deep via-transparent to-black/25" />
-                {currentSpace.size && (
-                  <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-brand-forest-deep/90 backdrop-blur-md border border-brand-gold/45 text-brand-gold text-xs font-bold">
-                    Metraje: {currentSpace.size}
-                  </div>
-                )}
                 <div className="absolute bottom-4 left-4 right-4">
                   {currentSpace.highlight && (
                     <span className="text-xs uppercase tracking-wider text-brand-sandstone font-semibold">
@@ -602,7 +601,7 @@ export function BrandsSection({ data }: BrandsSectionProps = {}) {
 
               <div className="mt-8 p-4 rounded-2xl bg-brand-forest-deep/85 border border-brand-nude/15">
                 <p className="text-[11px] text-brand-nude/85">
-                  <strong className="text-brand-gold">Confidencialidad garantizada:</strong> Tu propuesta de marca será tratada con estricta reserva y evaluada por el Comité de Comercialización en un plazo máximo de 48 horas hábiles.
+                  <strong className="text-brand-gold">Confidencialidad garantizada:</strong> Tu propuesta de marca será tratada con estricta reserva y evaluada por el Comité de Comercialización.
                 </p>
               </div>
             </div>
@@ -686,7 +685,17 @@ export function BrandsSection({ data }: BrandsSectionProps = {}) {
                         <option value="tecnologia">Tecnología &amp; Telefonía</option>
                         <option value="hogar">Hogar, Bazar &amp; Diseño</option>
                         <option value="servicios">Servicios &amp; Entretenimiento</option>
+                        <option value="otros">Otros</option>
                       </select>
+                      {formData.category === "otros" && (
+                        <input
+                          type="text"
+                          placeholder="Especificar rubro o actividad"
+                          value={formData.customCategory}
+                          onChange={(e) => setFormData({ ...formData, customCategory: e.target.value })}
+                          className="mt-2 w-full bg-brand-forest/70 border border-brand-nude/20 rounded-xl px-3.5 py-2 text-xs text-brand-cream placeholder-brand-nude/45 focus:outline-none focus:border-brand-gold transition-colors"
+                        />
+                      )}
                     </div>
 
                     <div>
@@ -698,7 +707,7 @@ export function BrandsSection({ data }: BrandsSectionProps = {}) {
                         onChange={(e) => setFormData({ ...formData, sqm: e.target.value })}
                         className="w-full bg-brand-forest/70 border border-brand-nude/20 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-brand-cream focus:outline-none focus:border-brand-gold transition-colors"
                       >
-                        <option value="15-45">Isla / Stand (15 a 45 m²)</option>
+                        <option value="15-45">Isla / Stand (6,00 m²)</option>
                         <option value="50-120">Local Mediano (50 a 120 m²)</option>
                         <option value="120-300">Local Grande / Gastronómico (120 a 300 m²)</option>
                         <option value="300+">Tienda Insignia / Flagship (300+ m²)</option>

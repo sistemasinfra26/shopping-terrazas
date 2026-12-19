@@ -10,6 +10,7 @@ interface ComercialPayload {
   fullName: string;
   brandName: string;
   category: string;
+  customCategory?: string;
   sqm: string;
   monthlyRevenue: string;
   phone: string;
@@ -25,10 +26,11 @@ const CATEGORY_LABELS: Record<string, string> = {
   tecnologia: "Tecnología & Telefonía",
   hogar: "Hogar, Bazar & Diseño",
   servicios: "Servicios & Entretenimiento",
+  otros: "Otros",
 };
 
 const SQM_LABELS: Record<string, string> = {
-  "15-45": "Isla / Stand (15 a 45 m²)",
+  "15-45": "Isla / Stand (6,00 m²)",
   "50-120": "Local Mediano (50 a 120 m²)",
   "120-300": "Local Grande / Gastronómico (120 a 300 m²)",
   "300+": "Tienda Insignia / Flagship (300+ m²)",
@@ -311,6 +313,7 @@ export async function POST(req: NextRequest) {
     const fullName = body.fullName?.trim() || "";
     const brandName = body.brandName?.trim() || "";
     const category = body.category?.trim() || "moda";
+    const customCategory = body.customCategory?.trim() || "";
     const sqm = body.sqm?.trim() || "50-120";
     const monthlyRevenue = body.monthlyRevenue?.trim() || "";
     const phone = body.phone?.trim() || "";
@@ -336,7 +339,10 @@ export async function POST(req: NextRequest) {
     }
 
     const toEmail = await resolveCommercialEmail(body.targetEmail);
-    const categoryLabel = CATEGORY_LABELS[category] || category;
+    const categoryLabel =
+      category === "otros" && customCategory
+        ? `Otros (${customCategory})`
+        : CATEGORY_LABELS[category] || category;
     const sqmLabel = SQM_LABELS[sqm] || sqm;
     const subject = `Nueva Propuesta Comercial: ${brandName} — Shopping Terrazas`;
 
