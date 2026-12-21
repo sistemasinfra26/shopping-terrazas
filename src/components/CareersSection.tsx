@@ -314,9 +314,8 @@ export function CareersSection({ data }: CareersSectionProps = {}) {
                       : "Ver Búsquedas Activas"}
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 text-brand-forest transition-transform duration-300 ${
-                      isIframeOpen ? "rotate-180" : ""
-                    }`}
+                    className={`h-4 w-4 text-brand-forest transition-transform duration-300 ${isIframeOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
               ) : (
@@ -479,18 +478,7 @@ export function CareersSection({ data }: CareersSectionProps = {}) {
           </div>
         )}
 
-        {/* Contacto RRHH directo */}
-        <div className="mt-10 text-center">
-          <p className="text-xs font-medium text-brand-ink-muted">
-            ¿Tenés dudas sobre el proceso de selección? Escribinos a{" "}
-            <a
-              href={`mailto:${emailRrhh}`}
-              className="text-brand-caramel hover:underline font-bold"
-            >
-              {emailRrhh}
-            </a>
-          </p>
-        </div>
+
       </div>
     </section>
   );
